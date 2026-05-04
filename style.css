@@ -1,0 +1,209 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7f6;
+  color: #1f2933;
+}
+
+.app {
+  width: min(1200px, 96vw);
+  margin: 20px auto;
+}
+
+.court {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.65 / 1;
+  background: linear-gradient(135deg, #006b4f, #0f8b6f);
+  border: 8px solid #075f4b;
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+/* ulkoraja */
+.court::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 5px solid white;
+  pointer-events: none;
+}
+
+/* verkko keskellä */
+.net {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 50%;
+  width: 6px;
+  background: white;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* syöttölinjat, yksi molemmilla puolilla */
+.service-line {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 0;
+  border-left: 4px dashed white;
+  z-index: 2;
+}
+
+.service-line.left {
+  left: 20%;
+}
+
+.service-line.right {
+  left: 80%;
+}
+
+/* keskiviivat, pitkittäin, päättyvät verkkoon */
+.center-line {
+  position: absolute;
+  top: 50%;
+  height: 0;
+  border-top: 4px dashed white;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.center-line.left {
+  left: 36%;
+  right: 50%;
+}
+
+.center-line.right {
+  left: 50%;
+  right: 36%;
+}
+
+.shot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  z-index: 5;
+}
+
+.winner-shot {
+  background: #21c45a;
+}
+
+.error-shot {
+  background: #dc2626;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 180px;
+  gap: 18px;
+  margin-top: 22px;
+  align-items: stretch;
+}
+
+.panel {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  text-align: center;
+}
+
+.winners h2 {
+  color: #2f9e44;
+}
+
+.errors h2 {
+  color: #d92d20;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.errors .button-row {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.winners button {
+  background: #ecfdf3;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.errors button {
+  background: #fff1f2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+button.active-winner {
+  background: #22c55e;
+  color: white;
+}
+
+button.active-error {
+  background: #ef4444;
+  color: white;
+}
+
+.pdf-button {
+  background: #0b74de;
+  color: white;
+  font-size: 22px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.stats {
+  margin-top: 20px;
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 850px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .button-row,
+  .errors .button-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

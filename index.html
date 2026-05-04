@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padel Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+
+    <section id="court" class="court"></section>
+
+    <section class="controls">
+
+      <div class="panel winners">
+        <h2>VOITTOLYÖNNIT</h2>
+        <div class="button-row">
+          <button onclick="setMode('winner', 'smash')">Smäsh</button>
+          <button onclick="setMode('winner', 'chiquita')">Chiquita / ohitus</button>
+          <button onclick="setMode('winner', 'bajada')">Bajada</button>
+          <button onclick="setMode('winner', 'volley')">Volley</button>
+        </div>
+      </div>
+
+      <div class="panel errors">
+        <h2>VIRHEET</h2>
+        <div class="button-row">
+          <button onclick="setMode('error', 'forced')">Pakotettu</button>
+          <button onclick="setMode('error', 'unforced')">Unforced</button>
+          <button onclick="setMode('error', 'bad_choice')">Huono lyöntivalinta</button>
+        </div>
+      </div>
+
+      <button class="pdf-button" onclick="exportPDF()">Luo PDF</button>
+
+    </section>
+
+    <section id="stats" class="stats"></section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
